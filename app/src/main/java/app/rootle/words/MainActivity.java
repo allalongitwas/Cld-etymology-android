@@ -3,6 +3,7 @@ package app.rootle.words;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.ViewGroup.LayoutParams;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
@@ -25,6 +26,7 @@ import androidx.webkit.WebViewClientCompat;
 /** The screens live in assets/www. This hosts them full-screen and offline, and gives them storage, back and buzz. */
 public class MainActivity extends ComponentActivity {
     private static final String HOME = "https://appassets.androidplatform.net/assets/www/index.html";
+    private static long lastGone = -60_000;
     private WebView web;
     private int top;
     private int bottom;
@@ -62,7 +64,14 @@ public class MainActivity extends ComponentActivity {
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 // Android sometimes clears the page away to save memory. Progress is saved, so just open it again.
-                view.post(() -> { if (!isFinishing()) recreate(); });
+                long now = SystemClock.elapsedRealtime();
+                boolean again = now - lastGone > 15_000;
+                lastGone = now;
+                view.post(() -> {
+                    if (isFinishing()) return;
+                    if (again) recreate();
+                    else finish(); // it keeps failing, so don't reopen for ever
+                });
                 return true;
             }
         });
