@@ -1,12 +1,12 @@
-# Rootle
+# Ety
 
 An Android app for learning where words come from. Each lesson takes a root (*spect*, look), a small part
 (*trans-*, across), and then makes you use them: find their place in a little town, guess a word, build three,
 and crack a long one open. What you learn fades until you revisit it. Underneath is an optional layer to dig in,
 where Latin words lead to each other and nothing is tested.
 
-*Rootle* (to dig about with your nose) is a working name. It lives in `app/src/main/res/values/strings.xml`
-and on the About screen in `app.js`.
+The app was first called Rootle, so its ID is still `app.rootle.words`. Leave that alone: changing it would make
+phones treat it as a different app and lose saved progress.
 
 ## What's in it
 

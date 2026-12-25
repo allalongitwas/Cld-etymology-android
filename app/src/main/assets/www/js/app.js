@@ -277,7 +277,7 @@ function Latin({ id, s, set, back, handle }) {
 
 function About({ back, set, go }) {
   const [sure, setSure] = useState(false);
-  return html`<div class="screen"><${Bar} back=${back} title="About" h="h1"/><div class="body" style="padding:10px 24px 24px;gap:18px"><div><${Word} w=${['', 'root', 'le']} size=${44}/><p style="margin-top:8px">To rootle is to dig about with your nose, like a pig after truffles. The <b>-le</b> means “again and again”.</p></div>
+  return html`<div class="screen"><${Bar} back=${back} title="About" h="h1"/><div class="body" style="padding:10px 24px 24px;gap:18px"><div><${Word} w=${['', 'ety', 'mology']} size=${44}/><p style="margin-top:8px">Greek <b>etymos</b> meant true. The Greeks thought that if you dug far enough into a word, you’d find its true meaning.</p></div>
 <${Info} t="How it remembers">Everything you meet comes back the next day. Each time you get it right it rests longer: 3 days, a week, 16 days, and on to 6 months. Get it wrong, or peek, and it’s back tomorrow.</${Info}><${Info} t="Where the word histories come from">Checked against Wiktionary’s published etymologies and other dictionaries. Where scholars disagree the app says probably, or leaves it out.</${Info}><${Info} t="Your progress">It’s kept on this phone. The app never goes online.</${Info}><${Info} t="Made with">Gabarito and Instrument Sans (SIL Open Font Licence), Preact (MIT), htm (Apache 2.0)</${Info}>
 <button class="cta line" style=${{ background: sure ? '#ffd34e' : 'none' }} onClick=${() => { if (!sure) return setSure(true); set(() => L.fresh()); go('home', {}, true); }}>${sure ? 'Tap again to forget everything' : 'Start again from nothing'}</button></div></div>`;
 }

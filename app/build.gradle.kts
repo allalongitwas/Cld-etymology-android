@@ -6,11 +6,12 @@ android {
     namespace = "app.rootle.words"
     compileSdk = 36
     defaultConfig {
+        // The first name. Changing it would make this a different app and lose everyone's progress.
         applicationId = "app.rootle.words"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     signingConfigs {
         // A throwaway key, so each build installs over the last one and keeps your progress.
