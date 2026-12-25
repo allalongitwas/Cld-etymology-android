@@ -48,9 +48,14 @@ npm test
 node tests/walk.mjs
 ```
 
+```bash
+./gradlew testReleaseUnitTest
+```
+
 The first checks the learning rules and that every word, picture and link exists. The second needs Playwright and
 plays the whole app at Galaxy S23 Ultra size (384 × 823), looking for errors and cut-off text. `FROM` and
-`LESSONS` pick which lessons, and a folder name as the first argument saves screenshots.
+`LESSONS` pick which lessons, and a folder name as the first argument saves screenshots. The third runs the Android code and checks that every
+screen file is served from inside the app and that progress survives closing it.
 
 ## Word histories
 
