@@ -1,0 +1,1 @@
+-keepclassmembers class app.rootle.words.Phone { @android.webkit.JavascriptInterface <methods>; }

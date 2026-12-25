@@ -1,0 +1,27 @@
+// The two halves of the town. Each place: x, y of its label, then where the suitcase goes. All out of 390 x 372.
+import { line, fill, dot, box } from './art.js';
+const I = '#10261d', G = '#0d4f3c', W = '#ffffff', Y = '#ffd34e', B = '#4fa9d8', R = '#d6361f', T = '#d9a066';
+export const places = {
+  in: [62, 172, 62, 214], ex: [146, 176, 146, 216], trans: [228, 148, 228, 188], sub: [262, 327, 200, 326], super: [226, 98, 170, 92], inter: [338, 179, 338, 217], circum: [322, 122, 282, 60],
+  re: [92, 118, 92, 72], dis: [214, 104, 214, 56], pro: [322, 58, 322, 100], per: [322, 164, 322, 212], con: [70, 176, 70, 208], ob: [180, 170, 156, 214], de: [226, 322, 168, 326]
+};
+const case0 = `${line('M-7 -13 V-17 q0 -4 4 -4 H3 q4 0 4 4 V-13', I, 4)}${box(-18, -14, 36, 28, R, 5)}${line('M-9 -12 V12 M9 -12 V12', Y, 4)}`;
+export const suitcase = (id) => `<g class="mv" style="transform:translate(${places[id][2]}px,${places[id][3]}px)">${case0}</g>`;
+export const caseMarkup = case0;
+export const scenes = {
+  1: `${dot(322, 60, 20, Y)}<circle cx="322" cy="60" r="40" fill="none" stroke="${I}" stroke-width="3" stroke-dasharray="7 7"/>
+${line('M158 88 L150 56 M182 88 L190 56', I, 3)}${dot(170, 38, 33, '#ff7d47')}${fill('M170 5 a14 33 0 0 1 0 66 a14 33 0 0 1 0 -66', Y)}${box(154, 86, 32, 22, I)}
+${box(0, 230, 390, 142, G, 0)}${box(0, 230, 390, 9, '#5fae5a', 0)}${fill('M184 230 H272 L262 282 Q228 294 194 282Z', B)}${line('M188 242 q10 -7 20 0 t20 0 t20 0 t20 0', W, 3)}
+${fill('M170 234 C190 188 266 188 286 234 L272 236 C254 206 202 206 184 236Z', I)}${box(124, 304, 230, 46, '#ffe0d2', 23)}
+${fill('M10 146 L68 92 L126 146Z', '#6a4bc9')}${box(20, 144, 96, 88, W, 0)}${box(34, 152, 56, 80, '#c2b0ff', 0)}
+${box(300, 176, 8, 56, I, 0)}${box(368, 176, 8, 56, I, 0)}${dot(304, 164, 19, G)}${dot(372, 164, 19, G)}`,
+  2: `${fill('M196 232 C230 150 270 118 322 116 C372 116 390 150 396 170 V232Z', '#5fae5a')}${box(318, 74, 8, 46, I, 0)}${fill('M292 72 H346 L364 87 L346 102 H292Z', Y)}
+${box(0, 230, 390, 142, G, 0)}${box(0, 230, 390, 9, '#5fae5a', 0)}${fill('M284 232 V206 a38 34 0 0 1 76 0 V232Z', I)}
+${line('M40 62 L92 34 L144 62', '#a86f35', 15)}${line('M150 40 q14 10 8 28 M34 40 q-14 10 -8 28', I, 3)}
+<g transform="translate(178 42) scale(.56 .56)"><path d="M-40 -8 C-22 -34 8 -30 16 -8 L38 -4 L18 6 C10 28 -14 30 -26 14Z" fill="#4fa9d8"/><path d="M-8 -14 C-6 -38 12 -46 28 -44 C22 -26 16 -10 4 -2Z" fill="#2f86b5"/><circle cx="-24" cy="-8" r="4" fill="#10261d"/><path d="M-38 -10 L-54 -4 L-36 0Z" fill="#ffd34e"/></g><g transform="translate(252 42) scale(-.56 .56)"><path d="M-40 -8 C-22 -34 8 -30 16 -8 L38 -4 L18 6 C10 28 -14 30 -26 14Z" fill="#ffffff"/><path d="M-8 -14 C-6 -38 12 -46 28 -44 C22 -26 16 -10 4 -2Z" fill="#cfd6d2"/><circle cx="-24" cy="-8" r="4" fill="#10261d"/><path d="M-38 -10 L-54 -4 L-36 0Z" fill="#ffd34e"/></g>
+${line('M22 204 H118 M40 206 L32 230 M100 206 L108 230', T, 8)}${line('M12 218 H40 M100 218 H128', '#a86f35', 6)}
+${fill('M172 232 C170 206 184 192 202 194 C222 196 228 214 226 232Z', '#46584f')}
+${box(140, 230, 56, 124, '#ffe0d2', 0)}${box(140, 330, 56, 24, B, 0)}${box(132, 222, 72, 14, '#a86f35', 3)}${line('M168 236 V304', I, 3)}`
+};
+export const street = `<g fill="#6a4bc9"><rect x="22" y="38" width="66" height="82"/><rect x="160" y="20" width="58" height="100"/><rect x="298" y="48" width="74" height="72"/></g><g fill="#4b2f9e"><rect x="88" y="66" width="60" height="54"/><rect x="218" y="58" width="68" height="62"/></g><g fill="${Y}"><rect x="34" y="52" width="13" height="16"/><rect x="60" y="52" width="13" height="16"/><rect x="34" y="82" width="13" height="16"/><rect x="174" y="36" width="12" height="16"/><rect x="194" y="62" width="12" height="16"/><rect x="314" y="64" width="14" height="16"/><rect x="342" y="64" width="14" height="16"/><rect x="234" y="76" width="14" height="14"/></g><rect y="120" width="390" height="142" fill="${I}"/><rect y="120" width="390" height="10" fill="${W}"/>${line('M0 152 H112 Q126 152 126 166 V178 Q126 190 140 190 H390', B, 13)}${line('M390 152 H250 Q238 152 238 142 V130', '#ff7d47', 11)}${line('M54 130 V152 M190 130 V190 M336 130 V190', B, 9)}<rect y="208" width="390" height="54" fill="#46584f"/><rect x="52" y="215" width="126" height="36" rx="9" fill="#ffb0c4"/><rect x="184" y="215" width="126" height="36" rx="9" fill="#ffb0c4"/><g fill="${I}"><rect x="66" y="222" width="22" height="14" rx="3"/><rect x="98" y="222" width="22" height="14" rx="3"/><rect x="130" y="222" width="22" height="14" rx="3"/><rect x="200" y="222" width="22" height="14" rx="3"/><rect x="232" y="222" width="22" height="14" rx="3"/><rect x="264" y="222" width="22" height="14" rx="3"/></g><rect y="254" width="390" height="4" fill="${W}"/>`;
+export const digScene = (color) => `<rect width="390" height="438" fill="${color}"/><rect width="390" height="10" fill="#5fae5a"/><g fill="#10261d" opacity=".09"><circle cx="150" cy="150" r="9"/><circle cx="246" cy="40" r="7"/><circle cx="30" cy="176" r="8"/><circle cx="358" cy="176" r="10"/><circle cx="262" cy="330" r="8"/><circle cx="116" cy="350" r="10"/><circle cx="40" cy="392" r="7"/><circle cx="348" cy="400" r="9"/></g><path d="M150 0 H240 C232 90 212 180 200 314 L192 314 C180 180 158 90 150 0Z" fill="${G}"/><path d="M172 46 C148 74 134 82 112 90 M218 46 C242 74 256 82 278 90 M184 182 C158 214 136 232 114 244 M208 182 C232 214 254 232 276 244" fill="none" stroke="${G}" stroke-width="13" stroke-linecap="round"/>`;
